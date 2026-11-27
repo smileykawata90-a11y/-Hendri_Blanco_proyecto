@@ -1,0 +1,55 @@
+<h1>Préstamo de Material Deportivo</h1>
+<p>Centro de Biotecnología Agropecuaria</p>
+<hr>
+
+<h2>Catálogo de Implementos</h2>
+<ul>
+  @for (item of implementos; track item.id) {
+    <li>{{ item.nombre }} - {{ item.categoria }} - Disponibles: {{ item.disponibles }}</li>
+  }
+</ul>
+<hr>
+
+<h2>Registrar Préstamo</h2>
+
+Nombre del aprendiz:<br>
+<input type="text" [(ngModel)]="nombreAprendiz" placeholder="ejemplo:el hermoso de hendri">
+<br><br>
+
+Implemento:<br>
+<select [(ngModel)]="implementoSeleccionadoId">
+  <option [ngValue]="null">-- Seleccione --</option>
+  @for (item of implementos; track item.id) {
+    <option [ngValue]="item.id">{{ item.nombre }} ({{ item.disponibles }} disp.)</option>
+  }
+</select>
+<br><br>
+
+Cantidad solicitada (máx 2):<br>
+<input type="number" [(ngModel)]="cantidadSolicitada" min="1" max="2" placeholder="cantidad bien epica">
+<br><br>
+
+<button (click)="registrarPrestamo()">Registrar préstamo</button>
+<br>
+
+@if (mensajeError) { <p>{{ mensajeError }}</p> }
+@if (mensajeExito) { <p>{{ mensajeExito }}</p> }
+
+<hr>
+<h2>Préstamos Registrados</h2>
+
+@if (prestamos.length === 0) {
+  <p>No hay préstamos registrados.</p>
+} @else {
+  <ul>
+    @for (p of prestamos; track p.id) {
+      <li>
+        {{ p.aprendiz }} - {{ p.implemento }} - Cant: {{ p.cantidad }} - {{ p.fecha }} -
+        @if (p.devuelto) { Devuelto } @else { Prestado }
+        @if (!p.devuelto) {
+          <button (click)="devolverPrestamo(p)">Marcar devolución</button>
+        }
+      </li>
+    }
+  </ul>
+}
